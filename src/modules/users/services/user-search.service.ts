@@ -380,14 +380,14 @@ export class UserSearchService {
       firstName: user.firstName,
       lastName: user.lastName,
       fullName: user.fullName,
-      phoneNumber: user.phoneNumber,
-      avatar: user.walletAddress, // Assuming avatar is stored in walletAddress
+      phoneNumber: user.phoneNumber ?? undefined,
+      avatar: user.walletAddress ?? undefined, // Assuming avatar is stored in walletAddress
       role: user.role,
       status: user.status,
       isVerified: user.isVerified,
-      country: user.country,
-      preferredLanguage: user.preferredLanguage,
-      lastActiveAt: user.lastActiveAt,
+      country: user.country ?? undefined,
+      preferredLanguage: user.preferredLanguage ?? undefined,
+      lastActiveAt: user.lastActiveAt ?? undefined,
       createdAt: user.createdAt,
       updatedAt: user.updatedAt,
     };

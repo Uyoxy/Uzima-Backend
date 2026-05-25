@@ -67,9 +67,10 @@ export class ReminderService {
         await this.sendReminder(reminder);
         processedCount++;
       } catch (error) {
-        this.logger.error(`Failed to send reminder ${reminder.id}: ${error.message}`);
+        const err = error as Error;
+        this.logger.error(`Failed to send reminder ${reminder.id}: ${err.message}`);
         reminder.status = ReminderStatus.FAILED;
-        reminder.deliveryTracking = { error: error.message, timestamp: new Date() };
+        reminder.deliveryTracking = { error: err.message, timestamp: new Date() };
         await this.reminderRepository.save(reminder);
       }
     }

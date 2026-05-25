@@ -1,7 +1,7 @@
 import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User } from '../../../entities/user.entity';
+import { User } from '../../../database/entities/user.entity';
 import { StorageService } from '../../../shared/storage/storage.service';
 import { ActivityTrackerService } from './activity-tracker.service';
 import sharp from 'sharp';

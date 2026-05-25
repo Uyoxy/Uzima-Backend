@@ -1,6 +1,6 @@
 import { Type } from 'class-transformer';
 import { IsOptional, IsString, IsEnum, IsInt, Min, Max, IsBoolean } from 'class-validator';
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { SortOrder } from '../../../common/dtos/pagination.dto';
 import { Role } from '../../../auth/enums/role.enum';
 import { UserStatus } from '../../../auth/enums/user-status.enum';

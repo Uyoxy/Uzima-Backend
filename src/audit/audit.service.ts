@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, Like, FindOptionsWhere } from 'typeorm';
+import { Repository, Like, FindOptionsWhere, Between } from 'typeorm';
 import { AuditLog, AuditAction, AuditResource } from './entities/audit-log.entity';
 import { CreateAuditDto } from './dto/create-audit.dto';
 import { UpdateAuditDto } from './dto/update-audit.dto';
@@ -210,7 +210,7 @@ export class AuditService {
     }
 
     if (startDate || endDate) {
-      where.createdAt = {};
+      where.createdAt = Between(startDate ?? new Date(0), endDate ?? new Date());
       if (startDate) {
         (where.createdAt as any).gte = startDate;
       }
@@ -248,7 +248,7 @@ export class AuditService {
     const complianceLogs = await this.auditRepo.find({
       where: {
         isComplianceEvent: true,
-        createdAt: { gte: startDate, lte: endDate },
+        createdAt: Between(startDate, endDate),
       },
       order: { createdAt: 'DESC' },
     });

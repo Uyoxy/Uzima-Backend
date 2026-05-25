@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { MetricsService } from '../metrics/metrics.service';
-import { NotificationsService } from '../../modules/notifications/notifications.service';
+import { NotificationService } from '../../notifications/services/notification.service';
 import * as os from 'os';
 
 @Injectable()
@@ -9,7 +9,7 @@ export class MonitoringService {
 
   constructor(
     private readonly metricsService: MetricsService,
-    private readonly notificationsService: NotificationsService,
+    private readonly notificationsService: NotificationService,
   ) {
     // Start monitoring system metrics
     this.startSystemMonitoring();

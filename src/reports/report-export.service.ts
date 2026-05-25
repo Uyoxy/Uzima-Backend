@@ -37,17 +37,17 @@ export class ReportExportService {
 
     queryBuilder
       .stream()
-      .then((cursor) => {
-        cursor.on('data', (row: Record<string, unknown>) => {
+      .then((cursor: any) => {
+        cursor.on('data', (row: any) => {
           const line = [
-            row['rt_id'] ?? '',
-            row['rt_userId'] ?? '',
-            row['rt_amount'] ?? '',
-            row['rt_status'] ?? '',
-            row['rt_stellarTxHash'] ?? '',
-            row['rt_createdAt'] ?? '',
+            row.rt_id ?? '',
+            row.rt_userId ?? '',
+            row.rt_amount ?? '',
+            row.rt_status ?? '',
+            row.rt_stellarTxHash ?? '',
+            row.rt_createdAt ?? '',
           ]
-            .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+            .map((v: any) => `"${String(v).replace(/"/g, '""')}"`)
             .join(',');
 
           stream.write(line + '\n');

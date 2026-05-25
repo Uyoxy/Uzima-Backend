@@ -43,7 +43,8 @@ export class TasksScheduler {
           await this.taskAssignmentService.getTodayAssignment(user);
           processedCount++;
         } catch (error) {
-          this.logger.error(`Failed to assign tasks to user ${user.id}: ${error.message}`);
+          const err = error as Error;
+          this.logger.error(`Failed to assign tasks to user ${user.id}: ${err.message}`);
           errorCount++;
         }
       }
@@ -52,7 +53,8 @@ export class TasksScheduler {
         `Daily task assignment completed. Processed: ${processedCount}, Errors: ${errorCount}`,
       );
     } catch (error) {
-      this.logger.error(`Daily task assignment cron job failed: ${error.message}`, error.stack);
+      const err = error as Error;
+      this.logger.error(`Daily task assignment cron job failed: ${err.message}`, err.stack);
     }
   }
   /**
@@ -67,7 +69,8 @@ export class TasksScheduler {
         this.logger.log(`Processed ${count} task reminders`);
       }
     } catch (error) {
-      this.logger.error(`Task reminder processing failed: ${error.message}`, error.stack);
+      const err = error as Error;
+      this.logger.error(`Task reminder processing failed: ${err.message}`, err.stack);
     }
   }
 
@@ -91,7 +94,8 @@ export class TasksScheduler {
         await this.taskAssignmentService.getTodayAssignment(user);
         processedCount++;
       } catch (error) {
-        this.logger.error(`Failed to assign tasks to user ${user.id}: ${error.message}`);
+        const err = error as Error;
+        this.logger.error(`Failed to assign tasks to user ${user.id}: ${err.message}`);
         errorCount++;
       }
     }

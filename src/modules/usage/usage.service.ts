@@ -2,15 +2,15 @@ import { Injectable, Inject } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, Between } from 'typeorm';
 import { Usage } from './entities/usage.entity';
-import { NotificationsService } from '../../notifications/notifications.service'; // Assuming exists
+import { NotificationService } from '../../notifications/services/notification.service';
 
 @Injectable()
 export class UsageService {
   constructor(
     @InjectRepository(Usage)
     private readonly usageRepository: Repository<Usage>,
-    @Inject(NotificationsService)
-    private readonly notificationsService: NotificationsService,
+    @Inject(NotificationService)
+    private readonly notificationsService: NotificationService,
   ) {}
 
   async trackUsage(userId: number, event: string, amount: number = 1, metadata?: any): Promise<void> {
@@ -73,10 +73,11 @@ export class UsageService {
 
     if (currentUsage >= maxLimit * limit.alertThreshold) {
       // Send alert
-      await this.notificationsService.sendNotification(userId, {
+      await this.notificationsService.createNotification({
+        userId: userId.toString(),
+        type: 'push',
         title: 'Usage Limit Approaching',
-        message: `You have used ${currentUsage} of ${maxLimit} ${event}s this ${period}.`,
-        type: 'warning',
+        body: `You have used ${currentUsage} of ${maxLimit} ${event}s this ${period}.`,
       });
     }
 

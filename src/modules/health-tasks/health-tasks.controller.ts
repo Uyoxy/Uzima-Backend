@@ -26,6 +26,7 @@ import { AnalyticsService } from './services/analytics.service';
 import { TaskSearchService } from './services/task-search.service';
 import { AttachmentsService } from './services/attachments.service';
 import { DuplicationService } from './services/duplication.service';
+import { ActivityLogService } from './services/activity-log.service';
 import { SearchTasksDto } from './dto/search-tasks.dto';
 import { CanActivate, ExecutionContext, Injectable } from '@nestjs/common';
 import { Observable } from 'rxjs';
@@ -55,6 +56,7 @@ export class HealthTasksController {
     private readonly completionService: CompletionService,
     private readonly analyticsService: AnalyticsService,
     private readonly searchService: TaskSearchService,
+    private readonly activityLogService: ActivityLogService,
     private readonly attachmentsService: AttachmentsService,
     private readonly duplicationService: DuplicationService,
   ) {}
@@ -63,27 +65,28 @@ export class HealthTasksController {
   @ApiOperation({ summary: 'Get user health tasks with filters and pagination' })
   async findAll(
     @Req() req: AuthenticatedRequest,
+    @Query('query') query?: string,
     @Query('status') status?: string,
     @Query('category') category?: string,
     @Query('priority') priority?: string,
-    @Query('startDate') startDate?: string,
-    @Query('endDate') endDate?: string,
+    @Query('minReward') minReward?: number,
+    @Query('maxReward') maxReward?: number,
+    @Query('isActive') isActive?: boolean,
     @Query('page') page?: number,
     @Query('limit') limit?: number,
-    @Query('sortBy') sortBy?: string,
-    @Query('sortOrder') sortOrder?: 'asc' | 'desc',
   ) {
-    return this.healthTasksService.getUserTasks(req.user.userId, {
+    const dto: SearchTasksDto = {
+      query,
       status,
       category,
-      priority,
-      startDate: startDate ? new Date(startDate) : undefined,
-      endDate: endDate ? new Date(endDate) : undefined,
+      minReward,
+      maxReward,
+      isActive,
       page: page || 1,
       limit: limit || 10,
-      sortBy: sortBy || 'createdAt',
-      sortOrder: sortOrder || 'desc',
-    });
+    } as any;
+
+    return this.searchService.searchTasks(dto, req.user.userId);
   }
 
   @Get('search/history')

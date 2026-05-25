@@ -15,7 +15,8 @@ export class LeaderboardProcessor {
     try {
       await this.leaderboardService.rebuildLeaderboards();
     } catch (error) {
-      this.logger.error('Failed to rebuild leaderboard', error.stack);
+      const err = error as Error;
+      this.logger.error('Failed to rebuild leaderboard', err.stack);
     }
   }
 }

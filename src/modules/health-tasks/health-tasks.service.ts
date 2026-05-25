@@ -13,6 +13,7 @@ import {
   PrioritizableTask,
 } from './services/priority.service';
 import { ActivityLogService } from './services/activity-log.service';
+import { TaskActivity } from '../../database/entities/task-activity.entity';
 
 @Injectable()
 export class HealthTasksService {
@@ -123,7 +124,7 @@ export class HealthTasksService {
     await this.taskRepository.softDelete(id);
   }
 
-  async getTaskActivity(taskId: string): Promise<import('../../../database/entities/task-activity.entity').TaskActivity[]> {
+  async getTaskActivity(taskId: string): Promise<TaskActivity[]> {
     return this.activityLogService.getActivityHistory(taskId);
   }
 

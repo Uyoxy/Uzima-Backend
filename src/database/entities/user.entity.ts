@@ -7,7 +7,6 @@ import {
   DeleteDateColumn,
   Index,
   OneToMany,
-  ManyToOne,
   ManyToMany,
   JoinTable,
 } from 'typeorm';
@@ -56,6 +55,10 @@ export class User {
   @IsOptional()
   avatar?: string;
 
+  @Column({ type: 'varchar', length: 500, nullable: true })
+  @IsOptional()
+  avatarUrl?: string | null;
+
   @Column({
     type: 'enum',
     enum: UserRole,
@@ -72,6 +75,16 @@ export class User {
   @IsBoolean()
   emailVerified: boolean;
 
+  @Column({ type: 'boolean', default: false })
+  @IsBoolean()
+  isVerified: boolean;
+
+  @Column({ type: 'varchar', nullable: true, unique: true })
+  emailVerificationToken?: string | null;
+
+  @Column({ type: 'timestamp', nullable: true })
+  emailVerificationExpiry?: Date | null;
+
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
 
@@ -85,6 +98,16 @@ export class User {
   @OneToMany(() => UserActivity, (activity) => activity.user)
   activities: UserActivity[];
 
+  @OneToMany(() => Session, (session) => session.user)
+  sessions: Session[];
+
+  @OneToMany(() => ApiKey, (apiKey) => apiKey.user)
+  apiKeys: ApiKey[];
+
+  @ManyToMany(() => Organization, (organization) => organization.users)
+  @JoinTable()
+  organizations: Organization[];
+
   @OneToMany(() => UserPreferences, (preferences) => preferences.user)
   preferences: UserPreferences[];
 }
@@ -92,3 +115,6 @@ export class User {
 // Import related entities to avoid circular dependencies
 import { UserActivity } from './user-activity.entity';
 import { UserPreferences } from './user-preferences.entity';
+import { Session } from './session.entity';
+import { ApiKey } from './api-key.entity';
+import { Organization } from './organization.entity';

@@ -6,10 +6,7 @@ import { Request } from 'express';
 
 interface AuthenticatedRequest extends Request {
   user: { userId: string; role?: string };
-  get(header: string): string | undefined;
   headers: Record<string, string | string[] | undefined>;
-  connection?: { remoteAddress?: string };
-  socket?: { remoteAddress?: string };
 }
 
 interface ActivityMetadata {
@@ -37,7 +34,9 @@ export class ActivityTrackerService {
   ): Promise<UserActivity> {
     return this.createActivity(userId, ActivityType.LOGIN, 'User logged in', {
       ...metadata,
-      userAgent: request?.get('User-Agent'),
+      userAgent: Array.isArray(request?.headers['user-agent'])
+        ? request?.headers['user-agent'][0]
+        : request?.headers['user-agent'],
     }, request);
   }
 
@@ -48,7 +47,9 @@ export class ActivityTrackerService {
   ): Promise<UserActivity> {
     return this.createActivity(userId, ActivityType.LOGOUT, 'User logged out', {
       ...metadata,
-      userAgent: request?.get('User-Agent'),
+      userAgent: Array.isArray(request?.headers['user-agent'])
+        ? request?.headers['user-agent'][0]
+        : request?.headers['user-agent'],
     }, request);
   }
 
@@ -248,7 +249,9 @@ export class ActivityTrackerService {
       description,
       metadata,
       ipAddress: this.extractIpAddress(request),
-      userAgent: request?.get('User-Agent'),
+      userAgent: Array.isArray(request?.headers['user-agent'])
+        ? request?.headers['user-agent'][0]
+        : request?.headers['user-agent'],
     });
 
     return this.activityRepository.save(activity);

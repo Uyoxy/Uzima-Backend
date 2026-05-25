@@ -66,9 +66,10 @@ export class RewardsScheduler {
         );
         resetCount += result.affected ?? userIds.length;
       } catch (error) {
+        const err = error as Error;
         this.logger.error(
-          `[${trigger}] Failed resetting batch at offset ${offset}: ${error.message}`,
-          error.stack,
+          `[${trigger}] Failed resetting batch at offset ${offset}: ${err.message}`,
+          err.stack,
         );
 
         for (const userId of userIds) {
@@ -79,10 +80,11 @@ export class RewardsScheduler {
             );
             resetCount += result.affected ?? 1;
           } catch (userError) {
+            const userErr = userError as Error;
             failedCount += 1;
             this.logger.error(
-              `[${trigger}] Failed resetting daily rewards for user ${userId}: ${userError.message}`,
-              userError.stack,
+              `[${trigger}] Failed resetting daily rewards for user ${userId}: ${userErr.message}`,
+              userErr.stack,
             );
           }
         }

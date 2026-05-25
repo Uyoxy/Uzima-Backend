@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Session } from '../../../database/entities/session.entity';
-import { UsersService } from './users.service';
+import { UsersService } from '../../../auth/services/users.service';
 
 @Injectable()
 export class SessionService {
@@ -16,12 +16,12 @@ export class SessionService {
     const user = await this.usersService.findById(userId);
     const session = this.repo.create({
       tokenId,
-      user,
+      user: user as any,
       device: meta?.device,
       ip: meta?.ip,
       userAgent: meta?.userAgent,
       isActive: true,
-    });
+    } as any);
     return this.repo.save(session);
   }
 

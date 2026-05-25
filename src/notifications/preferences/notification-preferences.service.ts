@@ -35,9 +35,10 @@ export class NotificationPreferencesService implements OnModuleInit {
             `Default notification preferences created for new user: ${data.userId}`,
           );
         } catch (error) {
+          const err = error as Error;
           this.logger.error(
             `Failed to create default preferences for user ${data.userId}:`,
-            error.message,
+            err.message,
           );
         }
       },
@@ -116,7 +117,7 @@ export class NotificationPreferencesService implements OnModuleInit {
   async createDefaultPreferences(
     userId: string,
   ): Promise<NotificationPreference> {
-    const defaultPreferences = this.preferencesRepository.create({
+    const defaultPreferences: any = {
       userId,
       taskReminders: true,
       rewardAlerts: true,
@@ -124,9 +125,10 @@ export class NotificationPreferencesService implements OnModuleInit {
       quietHoursStart: null,
       quietHoursEnd: null,
       timezone: 'Africa/Lagos',
-    });
+    };
 
-    return this.preferencesRepository.save(defaultPreferences);
+    const entity = this.preferencesRepository.create(defaultPreferences);
+    return this.preferencesRepository.save(entity as any) as Promise<NotificationPreference>;
   }
 
   /**

@@ -34,7 +34,6 @@ export class CacheService implements OnModuleInit {
       password: config.password,
       db: config.db,
       tls: config.tls ? {} : undefined,
-      retryDelayOnFailover: 100,
       maxRetriesPerRequest: 3,
       lazyConnect: true,
     });

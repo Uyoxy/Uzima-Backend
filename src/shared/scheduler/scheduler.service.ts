@@ -50,17 +50,27 @@ export class SchedulerService implements OnModuleInit {
     const jobs = this.schedulerRegistry.getCronJobs();
     return Array.from(jobs.keys()).map(name => {
       const job = jobs.get(name);
+      if (!job) {
+        return {
+          name,
+          nextRun: 'unavailable',
+          lastRun: null,
+          isRunning: false,
+        };
+      }
+
       let nextRun;
       try {
         nextRun = job.nextDate().toISO();
       } catch (e) {
         nextRun = 'error/not scheduled';
       }
+
       return {
         name,
         nextRun,
         lastRun: job.lastDate(),
-        isRunning: job.running,
+        isRunning: job.isActive,
       };
     });
   }

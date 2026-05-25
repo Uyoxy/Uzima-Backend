@@ -168,13 +168,13 @@ export class QueueService {
     }
 
     try {
-      const [waiting, active, completed, failed, delayed, paused] = await Promise.all([
+      const [waiting, active, completed, failed, delayed, pausedCount] = await Promise.all([
         queue.getWaiting(),
         queue.getActive(),
         queue.getCompleted(),
         queue.getFailed(),
         queue.getDelayed(),
-        queue.getPaused(),
+        queue.getPausedCount(),
       ]);
 
       return {
@@ -183,7 +183,7 @@ export class QueueService {
         completed: completed.length,
         failed: failed.length,
         delayed: delayed.length,
-        paused: paused.length,
+        paused: pausedCount,
       };
     } catch (error) {
       this.logger.error(
@@ -330,7 +330,7 @@ export class QueueService {
     try {
       await queue.clean(0, 'completed');
       await queue.clean(0, 'failed');
-      await queue.clean(0, 'waiting');
+      await queue.clean(0, 'wait');
       await queue.clean(0, 'delayed');
       
       this.logger.log(`Queue ${queueName} cleared`);

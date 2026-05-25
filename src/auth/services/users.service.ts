@@ -68,8 +68,14 @@ export class UsersService {
     });
   }
 
-  async save(user: User): Promise<User> {
+  async save(user: User | any): Promise<User> {
     return this.usersRepository.save(user);
+  }
+
+  async getProfile(userId: string): Promise<User> {
+    const user = await this.usersRepository.findOne({ where: { id: userId } });
+    if (!user) throw new Error('User not found');
+    return user;
   }
 
   async linkWallet(userId: string, dto: LinkWalletDto): Promise<User> {

@@ -52,13 +52,13 @@ export class DuplicationService {
         targetProfile.dueDate = commonOverrides.dueDate;
       }
 
-      return this.taskRepository.create({
+      return {
         ...rest,
         ...commonOverrides,
         targetProfile,
         status: 'draft',
         title: `${task.title} (Copy)`,
-      });
+      } as Partial<HealthTask>;
     });
 
     return this.taskRepository.save(duplicates);

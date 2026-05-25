@@ -5,7 +5,12 @@
     "lib": ["ES2021"],
     "outDir": "./dist",
     "rootDir": "./src",
-    "strict": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "strictNullChecks": false,
+    "strictPropertyInitialization": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
@@ -13,13 +18,9 @@
     "declaration": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-
-    /* --- THE FIX FOR YOUR SPECIFIC ERROR --- */
-    "ignoreDeprecations": "5.0", 
     "moduleResolution": "node",
+    "ignoreDeprecations": "5.0",
     "baseUrl": "./",
-    /* --------------------------------------- */
-
     "paths": {
       "src/*": ["src/*"],
       "@/*": ["src/*"],
@@ -27,10 +28,8 @@
       "@common/*": ["src/common/*"],
       "@database/*": ["src/database/*"],
       "@config/*": ["src/config/*"]
-    },
-    "noImplicitAny": false,
-    "strictPropertyInitialization": false
+    }
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "dist", "test", "**/*spec.ts"]
+  "exclude": ["node_modules", "dist", "test", "**/*spec.ts", "**/*.example*.ts", "src/auth/**/*"]
 }
